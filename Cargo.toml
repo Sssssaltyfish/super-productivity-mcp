@@ -1,0 +1,33 @@
+[package]
+name = "sp-bridge"
+version = "0.1.0"
+edition = "2024"
+description = "An MCP server for encrypted Super Productivity WebDAV sync folders"
+readme = "README.md"
+publish = false
+default-run = "sp-bridge"
+
+[dependencies]
+aes-gcm = "0.10"
+anyhow = "1"
+argon2 = "0.5"
+base64 = "0.22"
+chrono = "0.4"
+flate2 = "1"
+reqwest = { version="0.12", default-features=false, features=["rustls-tls","stream"] }
+serde = { version="1",features=["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+sha2 = "0.10"
+tokio = {version="1",features=["full"]}
+uuid = {version="1",features=["v7","v4"]}
+zeroize = "1"
+axum = "0.8"
+rmcp = { version="1",features=["transport-io","transport-streamable-http-server"] }
+[profile.release]
+strip=true
+[profile.dev]
+debug=0
+[profile.dev.package.argon2]
+opt-level=3
+[profile.dev.package.blake2]
+opt-level=3

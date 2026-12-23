@@ -1,0 +1,16 @@
+/target/
+/private/
+/node_modules/
+/secrets/
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.log
+*.bundle
+*.bak
+sync-*.json*
+*.local
+__pycache__/
+.DS_Store

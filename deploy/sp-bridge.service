@@ -1,0 +1,26 @@
+[Unit]
+Description=Super Productivity read-only MCP bridge
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+EnvironmentFile=/etc/sp-bridge/connection
+LoadCredential=dav:/etc/sp-bridge/dav
+LoadCredential=key:/etc/sp-bridge/key
+LoadCredential=token:/etc/sp-bridge/token
+Environment=SP_DAV_FILE=%d/dav SP_KEY_FILE=%d/key SP_TOKEN_FILE=%d/token
+Environment=SP_LISTEN=127.0.0.1:8765
+Environment=SP_WRITE=0
+ExecStart=/usr/local/bin/sp-bridge
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target
