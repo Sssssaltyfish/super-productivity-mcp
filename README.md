@@ -1,5 +1,7 @@
 # Super Productivity MCP
 
+[![CI](https://github.com/Sssssaltyfish/super-productivity-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Sssssaltyfish/super-productivity-mcp/actions/workflows/ci.yml) · [Download a release](https://github.com/Sssssaltyfish/super-productivity-mcp/releases/latest) · [MITNC-1.0](LICENSE)
+
 [中文说明](README.zh-CN.md) · [Deployment](docs/deployment.md) · [Write protocol and concurrency](docs/writes.md) · [End-to-end tests](docs/testing.md)
 
 A lightweight Rust MCP server for an **encrypted Super Productivity WebDAV folder**. Search tasks and notes, inspect subtasks, and query completion history without keeping the desktop app running. The bridge reads the last successfully synced state. Offline edits appear after the next sync.
@@ -21,6 +23,8 @@ The bridge needs the WebDAV password **and** the separate SP Data Encryption pas
 Single-file V2, SuperSync, unencrypted folders, migrations and arbitrary future action codes are outside the supported format. An unknown action can block the current view. See [troubleshooting](docs/deployment.md#troubleshooting).
 
 ## First read
+
+Download the [release archive](https://github.com/Sssssaltyfish/super-productivity-mcp/releases/latest) for Linux x86-64, Linux ARM64 or Windows x86-64. Compare its SHA-256 digest with `SHA256SUMS` and extract it. Set `SP_BIN` to the absolute path of the extracted bridge when using the Python helper. Linux packages also include the experimental commit service. Alternatively, build from source.
 
 Build from the checkout with a current stable Rust toolchain and a native C compiler/linker.
 
@@ -85,6 +89,10 @@ Try `sp_list_tasks` with `{"query":"invoice","include_archived":true,"limit":10}
 | Removal | `sp_archive_task`, `sp_delete_task` |
 
 Every mutation takes a recent `revision`. Read the [write requirements and failure modes](docs/writes.md) before testing against a disposable folder. The bridge does not run the SP scheduler, compact logs or implement all application reducers.
+
+## License
+
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE), using [The Shop's template](https://github.com/the-shop/mitnc/blob/c60939f0d38bcd3368c16680de33d2cf96adb87a/LICENSE). The license includes an exclusion and redistribution conditions in Section 2.
 
 ## Implementation
 

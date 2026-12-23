@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2024"
 description = "An MCP server for encrypted Super Productivity WebDAV sync folders"
 readme = "README.md"
+license-file = "LICENSE"
 publish = false
 default-run = "sp-bridge"
 

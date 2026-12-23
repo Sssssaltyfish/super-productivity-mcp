@@ -1,5 +1,7 @@
 # Super Productivity MCP
 
+[下载发行包](https://github.com/Sssssaltyfish/super-productivity-mcp/releases/latest) · [MIT + NO CLAUDE 许可证](LICENSE) · [CI](https://github.com/Sssssaltyfish/super-productivity-mcp/actions/workflows/ci.yml)
+
 [English](README.md) · [部署说明](docs/deployment.md) · [并发设计与写入条件](docs/writes.md) · [端到端测试](docs/testing.md)
 
 一个用 Rust 编写的轻量 MCP 服务。它直接读取 Super Productivity 的加密 WebDAV 同步目录，支持搜索任务和备注、查询步骤、查看历史归档。无需保持桌面客户端运行。手机离线期间产生的改动会在完成同步后出现。
@@ -7,6 +9,8 @@
 默认启用 **8 个只读工具**。额外的 12 个写入工具处于实验阶段，需要存储端配合。项目独立开发，已用 SP 20.4.0 网页客户端验证加密分离式同步 V3 和 schema 4。支持压缩与未压缩两种加密格式。暂不支持单文件 V2、SuperSync、未加密数据和任意未知操作的重放。
 
 ## 快速开始
+
+[发行页](https://github.com/Sssssaltyfish/super-productivity-mcp/releases/latest) 提供 Linux x86-64、Linux ARM64 和 Windows x86-64 的预编译包。对照 `SHA256SUMS` 核对下载文件的 SHA-256，解压后把 `SP_BIN` 指向桥接程序的绝对路径，即可跳过编译。Linux 包还包含实验性提交服务。项目采用 The Shop 的 [MITNC-1.0](LICENSE)，使用和再分发时请留意第 2 节的排除条款。
 
 1. 在 SP 中启用 WebDAV、Data Encryption 和分离式同步（Surgical sync），完成首次同步。找到包含 `sync-ops.json` 的实际目录。
 2. 安装当前稳定版 Rust 和 C 编译工具链。在项目根目录执行下方命令，替换示例地址和用户名。地址必须以斜杠结尾。
