@@ -1,8 +1,8 @@
 # Super Productivity MCP
 
-[![CI](https://github.com/Sssssaltyfish/super-productivity-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Sssssaltyfish/super-productivity-mcp/actions/workflows/ci.yml) · [Download a release](https://github.com/Sssssaltyfish/super-productivity-mcp/releases/latest) · [MITNC-1.0](LICENSE)
+[![CI](https://github.com/Sssssaltyfish/super-productivity-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Sssssaltyfish/super-productivity-mcp/actions/workflows/ci.yml) · [Download a release](https://github.com/Sssssaltyfish/super-productivity-mcp/releases/latest) · [MITNC-1.0](https://github.com/Sssssaltyfish/super-productivity-mcp/blob/main/LICENSE)
 
-[中文说明](README.zh-CN.md) · [Deployment](docs/deployment.md) · [Write protocol and concurrency](docs/writes.md) · [End-to-end tests](docs/testing.md)
+[中文说明](https://github.com/Sssssaltyfish/super-productivity-mcp/blob/main/README.zh-CN.md) · [Deployment](https://github.com/Sssssaltyfish/super-productivity-mcp/blob/main/docs/deployment.md) · [Write protocol and concurrency](https://github.com/Sssssaltyfish/super-productivity-mcp/blob/main/docs/writes.md) · [End-to-end tests](https://github.com/Sssssaltyfish/super-productivity-mcp/blob/main/docs/testing.md)
 
 A lightweight Rust MCP server for an **encrypted Super Productivity WebDAV folder**. Search tasks and notes, inspect subtasks, and query completion history without keeping the desktop app running. The bridge reads the last successfully synced state. Offline edits appear after the next sync.
 
@@ -20,7 +20,19 @@ A lightweight Rust MCP server for an **encrypted Super Productivity WebDAV folde
 
 The bridge needs the WebDAV password **and** the separate SP Data Encryption password. It decrypts the data in memory on the host where it runs. Use a trusted client and host. A successful connection gives that MCP client access to task text, including archived notes.
 
-Single-file V2, SuperSync, unencrypted folders, migrations and arbitrary future action codes are outside the supported format. An unknown action can block the current view. See [troubleshooting](docs/deployment.md#troubleshooting).
+Single-file V2, SuperSync, unencrypted folders, migrations and arbitrary future action codes are outside the supported format. An unknown action can block the current view. See [troubleshooting](https://github.com/Sssssaltyfish/super-productivity-mcp/blob/main/docs/deployment.md#troubleshooting).
+
+## Install from crates.io
+
+With a current stable Rust toolchain and a native linker, install the MCP server from [crates.io](https://crates.io/crates/sp-bridge).
+
+```sh
+cargo install sp-bridge --locked --bin sp-bridge
+```
+
+Use the installed `sp-bridge` executable in your MCP client's [stdio configuration](#first-read). Run `command -v sp-bridge` in a POSIX shell or `(Get-Command sp-bridge).Source` in PowerShell to locate it. Cargo installs binaries only. The optional [Linux helper](https://github.com/Sssssaltyfish/super-productivity-mcp/blob/main/scripts/check.py) and [systemd unit](https://github.com/Sssssaltyfish/super-productivity-mcp/blob/main/deploy/sp-bridge.service) are available in the repository and Linux release archives.
+
+For experimental writes, install the additional `sp-commit` binary on the Linux storage host with `cargo install sp-bridge --locked --bin sp-commit`. Review the [routing requirements](https://github.com/Sssssaltyfish/super-productivity-mcp/blob/main/docs/writes.md) first.
 
 ## First read
 
@@ -42,7 +54,7 @@ python3 scripts/check.py
 
 The helper prompts for any missing passwords, checks the eight read-only tools and calls `sp_status`. It prints counts only. Use `python3 scripts/check.py --serve` to also start a temporary HTTP session at `http://127.0.0.1:8765/mcp`. Copy the session bearer token from that terminal into your MCP client. Ctrl+C ends the session.
 
-For a direct stdio connection, create the two [credential files](docs/deployment.md#credentials) and adapt this client configuration. The server itself needs no Python runtime.
+For a direct stdio connection, create the two [credential files](https://github.com/Sssssaltyfish/super-productivity-mcp/blob/main/docs/deployment.md#credentials) and adapt this client configuration. The server itself needs no Python runtime.
 
 ```json
 {
@@ -60,7 +72,7 @@ For a direct stdio connection, create the two [credential files](docs/deployment
 }
 ```
 
-See [deployment](docs/deployment.md) for persistent systemd hosting, SSH forwarding, HTTP authentication and configuration.
+See [deployment](https://github.com/Sssssaltyfish/super-productivity-mcp/blob/main/docs/deployment.md) for persistent systemd hosting, SSH forwarding, HTTP authentication and configuration.
 
 ## Tools
 
@@ -88,11 +100,11 @@ Try `sp_list_tasks` with `{"query":"invoice","include_archived":true,"limit":10}
 | Recurrence | `sp_create_recurring`, `sp_pause_recurring` |
 | Removal | `sp_archive_task`, `sp_delete_task` |
 
-Every mutation takes a recent `revision`. Read the [write requirements and failure modes](docs/writes.md) before testing against a disposable folder. The bridge does not run the SP scheduler, compact logs or implement all application reducers.
+Every mutation takes a recent `revision`. Read the [write requirements and failure modes](https://github.com/Sssssaltyfish/super-productivity-mcp/blob/main/docs/writes.md) before testing against a disposable folder. The bridge does not run the SP scheduler, compact logs or implement all application reducers.
 
 ## License
 
-[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE), using [The Shop's template](https://github.com/the-shop/mitnc/blob/c60939f0d38bcd3368c16680de33d2cf96adb87a/LICENSE). The license includes an exclusion and redistribution conditions in Section 2.
+[MIT + NO CLAUDE License (MITNC-1.0)](https://github.com/Sssssaltyfish/super-productivity-mcp/blob/main/LICENSE), using [The Shop's template](https://github.com/the-shop/mitnc/blob/c60939f0d38bcd3368c16680de33d2cf96adb87a/LICENSE). The license includes an exclusion and redistribution conditions in Section 2.
 
 ## Implementation
 

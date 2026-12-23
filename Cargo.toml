@@ -5,7 +5,15 @@ edition = "2024"
 description = "An MCP server for encrypted Super Productivity WebDAV sync folders"
 readme = "README.md"
 license-file = "LICENSE"
-publish = false
+repository = "https://github.com/Sssssaltyfish/super-productivity-mcp"
+documentation = "https://github.com/Sssssaltyfish/super-productivity-mcp/blob/main/docs/deployment.md"
+keywords = ["mcp", "super-productivity", "webdav", "tasks", "productivity"]
+categories = ["command-line-utilities"]
+publish = ["crates-io"]
+include = [
+    "/Cargo.toml", "/Cargo.lock", "/LICENSE", "/README.md", "/README.zh-CN.md",
+    "/src/**/*.rs", "/docs/*.md", "/scripts/check.py", "/deploy/sp-bridge.service", "/e2e.cjs",
+]
 default-run = "sp-bridge"
 
 [dependencies]

@@ -8,6 +8,16 @@
 
 默认启用 **8 个只读工具**。额外的 12 个写入工具处于实验阶段，需要存储端配合。项目独立开发，已用 SP 20.4.0 网页客户端验证加密分离式同步 V3 和 schema 4。支持压缩与未压缩两种加密格式。暂不支持单文件 V2、SuperSync、未加密数据和任意未知操作的重放。
 
+## 从 crates.io 安装
+
+使用当前稳定版 Rust 和本机链接器，从 [crates.io](https://crates.io/crates/sp-bridge) 安装 MCP 服务。
+
+```sh
+cargo install sp-bridge --locked --bin sp-bridge
+```
+
+安装后可直接配置 [stdio](README.md#first-read)。在 Linux 上用 `command -v sp-bridge`、在 PowerShell 中用 `(Get-Command sp-bridge).Source` 查看程序路径。Cargo 只安装二进制程序。可选的检查脚本和 systemd 单元可从仓库或 Linux 发行包获取。启用实验性写入前，请先阅读[写入要求](docs/writes.md)，并在 Linux 存储主机上执行 `cargo install sp-bridge --locked --bin sp-commit`。
+
 ## 快速开始
 
 [发行页](https://github.com/Sssssaltyfish/super-productivity-mcp/releases/latest) 提供 Linux x86-64、Linux ARM64 和 Windows x86-64 的预编译包。对照 `SHA256SUMS` 核对下载文件的 SHA-256，解压后把 `SP_BIN` 指向桥接程序的绝对路径，即可跳过编译。Linux 包还包含实验性提交服务。项目采用 The Shop 的 [MITNC-1.0](LICENSE)，使用和再分发时请留意第 2 节的排除条款。
